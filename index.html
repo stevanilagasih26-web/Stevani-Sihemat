@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SiHemat – Anggaran Bulanan &amp; Detektor Kebocoran Halus</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><div class="nav-in">
+<a class="brand" href="#beranda">💧 SiHemat</a>
+<nav class="links"><a href="#beranda">Beranda</a><a href="#fitur">Fitur</a><a href="#anggaran">Anggaran</a><a href="#catat">Catat</a><a href="#detektor">Detektor</a><a href="#riwayat">Riwayat</a></nav>
+</div></header>
+
+<section class="top" id="beranda"><div class="top-in">
+<span class="eyebrow">Pencatat anggaran untuk anak kos &amp; mahasiswa</span>
+<h1>Uang receh bocor? SiHemat menemukannya.</h1>
+<p class="lead">Bagi pemasukan ke pos amplop, catat pengeluaran harian, lalu lihat berapa yang hilang diam-diam lewat kopi, jajan, dan ongkir.</p>
+<div class="row cta"><a class="btn big-btn" href="#catat">Mulai catat</a><button class="btn sec ghost" id="btn-demo-data" type="button">Coba data demo</button></div>
+</div></section>
+
+<main class="wrap">
+<div class="grid g4 sum stats">
+<div class="card"><div class="lbl">Pemasukan bulanan</div><div class="big" id="summary-income">-</div></div>
+<div class="card"><div class="lbl">Total pengeluaran</div><div class="big" id="summary-spent">-</div><div class="lbl" id="summary-spent-ratio"></div></div>
+<div class="card"><div class="lbl">Sisa uang</div><div class="big" id="summary-remaining">-</div></div>
+<div class="card"><div class="lbl">Skor kesehatan keuangan</div><div class="big" id="health-score">-</div><span class="status-pill" id="health-pill">-</span><div class="lbl" id="health-message" style="margin-top:6px"></div></div>
+</div>
+
+<section class="sec" id="fitur"><h2 class="sec-h">Kenapa SiHemat?</h2><p class="sec-p">Tiga hal sederhana yang bikin keuangan bulananmu lebih terkendali.</p>
+<div class="grid g3">
+<div class="card feat"><div class="ico" style="background:#10b98122">✉️</div><h3>Pos amplop</h3><p>Pisahkan uang ke pos seperti kebutuhan pokok, tabungan, jajan, dan transport. Tiap pos punya batas sendiri.</p></div>
+<div class="card feat"><div class="ico" style="background:#ec489922">🔍</div><h3>Detektor kebocoran</h3><p>Tandai pengeluaran receh berulang, lalu lihat proyeksinya untuk 30 hari, 6 bulan, dan 1 tahun.</p></div>
+<div class="card feat"><div class="ico" style="background:#f59e0b22">❤️‍🩹</div><h3>Skor kesehatan</h3><p>Nilai 0 sampai 100 yang turun saat pos jebol atau kebocoran halus makin besar.</p></div>
+</div></section>
+
+<section class="sec" id="anggaran"><h2 class="sec-h">Anggaran &amp; pos</h2><p class="sec-p">Atur pemasukan dan batas tiap pos, lalu pantau progresnya.</p>
+<div class="grid g2">
+<form class="card" id="budget-form"><h2>Pengaturan anggaran</h2>
+<div class="fg"><label for="monthly-income">Pemasukan bulanan (Rp)</label><input type="number" id="monthly-income" min="1" step="1" required></div>
+<div id="envelope-inputs"></div>
+<button class="btn" type="submit">Simpan pengaturan</button><div class="fb" id="budget-feedback" aria-live="polite"></div></form>
+<div class="card"><h2>Progres tiap pos</h2><div id="envelopes-progress-list"></div></div>
+</div></section>
+
+<section class="sec" id="catat"><h2 class="sec-h">Catat pengeluaran</h2><p class="sec-p">Catat sekarang selagi ingat. Tandai yang termasuk kebocoran halus.</p>
+<div class="grid g2">
+<form class="card" id="expense-form"><h2>Transaksi baru</h2>
+<div class="fg"><label for="expense-title">Nama pengeluaran</label><input type="text" id="expense-title" maxlength="80" placeholder="Contoh: Kopi susu sore"></div>
+<div class="fg"><label for="expense-amount">Nominal (Rp)</label><input type="number" id="expense-amount" min="1" step="1">
+<div class="row"><button type="button" class="chip chip-btn" data-preset="5000">+5rb</button><button type="button" class="chip chip-btn" data-preset="10000">+10rb</button><button type="button" class="chip chip-btn" data-preset="20000">+20rb</button><button type="button" class="chip chip-btn" data-preset="50000">+50rb</button></div></div>
+<div class="row"><div class="fg" style="flex:1;min-width:130px"><label for="expense-date">Tanggal</label><input type="date" id="expense-date"></div>
+<div class="fg" style="flex:1;min-width:130px"><label for="expense-envelope">Pos anggaran</label><select id="expense-envelope"></select></div></div>
+<div class="fg chk"><input type="checkbox" id="is-subtle-leak"><label for="is-subtle-leak">Tandai sebagai kebocoran halus</label></div>
+<div class="fg"><label for="leak-category">Kategori kebocoran</label><select id="leak-category"><option>Kopi / Minuman</option><option>Jajan / Snack</option><option>Ongkir / Admin</option><option>Langganan</option><option>Lainnya</option></select></div>
+<button class="btn" type="submit">Tambah transaksi</button><div class="fb" id="expense-feedback" aria-live="polite"></div></form>
+<div class="card tips"><h2>Apa itu kebocoran halus?</h2><p>Pengeluaran kecil yang terasa sepele, tetapi terjadi berulang. Satu kopi Rp18rb terlihat murah, sampai dikalikan 30 hari.</p>
+<ul><li>Kopi dan minuman kekinian</li><li>Camilan sore dan es teh</li><li>Ongkir dan biaya layanan</li><li>Langganan yang jarang dipakai</li></ul></div>
+</div></section>
+
+<section class="sec" id="detektor"><h2 class="sec-h">🔎 Detektor kebocoran halus</h2><p class="sec-p">Lihat berapa uang yang hilang diam-diam, dan apa artinya dalam porsi makan.</p>
+<div class="grid g5">
+<div class="proj"><span class="lbl">Total bocor bulan ini</span><b id="leak-month-total">-</b><span class="lbl" id="leak-share-text"></span></div>
+<div class="proj"><span class="lbl">Rata-rata per transaksi</span><b id="leak-avg-item">-</b><span class="lbl" id="leak-count-text"></span></div>
+<div class="proj"><span class="lbl">Proyeksi 30 hari</span><b id="proj-30d">-</b><span class="lbl" id="equiv-30d"></span></div>
+<div class="proj"><span class="lbl">Proyeksi 6 bulan</span><b id="proj-6m">-</b><span class="lbl" id="equiv-6m"></span></div>
+<div class="proj"><span class="lbl">Proyeksi 1 tahun</span><b id="proj-1y">-</b><span class="lbl" id="equiv-1y"></span></div>
+</div></section>
+
+<section class="sec" id="riwayat"><h2 class="sec-h">Riwayat transaksi</h2><p class="sec-p">Cari, saring per pos, atau tampilkan hanya kebocoran halus.</p>
+<div class="card"><div class="hd"><h2>Semua transaksi</h2><span class="tag" id="history-count-badge">0 item</span></div>
+<div class="row" style="margin-bottom:10px">
+<input type="search" id="filter-search" placeholder="Cari transaksi…" style="flex:2;min-width:160px;width:auto">
+<select id="filter-envelope" style="flex:1;min-width:140px;width:auto"></select>
+<label class="row" style="gap:6px"><input type="checkbox" id="filter-leak-only"> Hanya kebocoran</label></div>
+<div id="transaction-list"></div></div></section>
+</main>
+
+<footer class="foot"><div class="foot-in">
+<div><b>💧 SiHemat</b><div class="lbl">Data tersimpan hanya di browser kamu, tidak dikirim ke mana pun.</div></div>
+<div class="row"><a href="#beranda">Kembali ke atas ↑</a><button class="btn sec" id="btn-reset-all" type="button">Reset semua data</button></div>
+</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
